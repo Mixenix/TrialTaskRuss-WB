@@ -1,0 +1,20 @@
+version: "3.9"
+
+services:
+  nats:
+    image: nats:2.10-alpine
+    command: ["-js"]
+    ports:
+      - "4222:4222"
+      - "8222:8222"
+
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      NATS_URL: nats://nats:4222
+      NATS_SUBJECT: search.events
+      HTTP_ADDR: ":8080"
+    depends_on:
+      - nats
